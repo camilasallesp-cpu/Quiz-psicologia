@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qual abordagem psicológica combina com você?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#faf6f0;--ink:#1a1410;--warm:#c8925a;--sage:#7a9e87;--indigo:#6a7fa8;--gold:#c9a84c;--lavender:#9b8ab4;--teal:#5a9ea0;--rose:#c27a7a; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+  .hero{background:var(--ink);color:var(--cream);padding:60px 40px 50px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(200,146,90,.18) 0%,transparent 60%),radial-gradient(ellipse at 75% 20%,rgba(106,127,168,.15) 0%,transparent 55%);}
+  .hero-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);margin-bottom:16px;position:relative;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,52px);line-height:1.15;position:relative;max-width:700px;margin:0 auto 20px;}
+  .hero h1 em{font-style:italic;color:var(--warm);}
+  .hero p{font-size:15px;color:rgba(250,246,240,.65);max-width:520px;margin:0 auto;line-height:1.7;position:relative;}
+  .progress-bar-wrap{position:sticky;top:0;z-index:100;background:var(--ink);padding:12px 40px;display:flex;align-items:center;gap:14px;}
+  .progress-label{font-size:12px;color:rgba(250,246,240,.5);white-space:nowrap;}
+  .progress-track{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--warm);border-radius:2px;transition:width .4s ease;width:0%;}
+  .tab-nav{display:flex;border-bottom:2px solid rgba(0,0,0,.07);background:#fff;position:sticky;top:41px;z-index:90;padding:0 40px;}
+  .tab-btn{padding:14px 24px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border:none;background:none;cursor:pointer;color:#aaa;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;}
+  .tab-btn.active{color:var(--ink);border-bottom-color:var(--warm);}
+  .sections{padding:48px 20px 80px;max-width:820px;margin:0 auto;}
+  .section-card{background:#fff;border-radius:16px;margin-bottom:32px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.05);opacity:0;transform:translateY(24px);animation:fadeUp .5s ease forwards;}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+  .section-header{padding:28px 32px 20px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:16px;}
+  .section-icon{font-size:28px;flex-shrink:0;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;}
+  .section-meta{flex:1;}
+  .section-num{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:4px;}
+  .section-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:6px;}
+  .section-desc{font-size:13px;color:#777;line-height:1.6;}
+  .questions{padding:8px 32px 28px;}
+  .question-row{padding:18px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+  .question-row:last-child{border-bottom:none;}
+  .question-text{font-size:14px;line-height:1.6;margin-bottom:14px;color:#333;}
+  .question-text span{font-weight:500;color:var(--ink);margin-right:6px;}
+  .scale-wrap{display:flex;gap:8px;align-items:center;}
+  .scale-label{font-size:11px;color:#aaa;width:70px;line-height:1.3;}
+  .scale-label.right{text-align:right;}
+  .scale-btns{display:flex;gap:6px;flex:1;justify-content:center;}
+  .scale-btn{width:38px;height:38px;border-radius:50%;border:2px solid #e0d9d0;background:none;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;color:#999;transition:all .18s ease;flex-shrink:0;}
+  .scale-btn:hover{border-color:var(--warm);color:var(--warm);transform:scale(1.08);}
+  .scale-btn.selected{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.12);}
+  .submit-area{max-width:820px;margin:0 auto;padding:0 20px 80px;text-align:center;}
+  .submit-btn{background:var(--ink);color:var(--cream);border:none;padding:16px 48px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;letter-spacing:.5px;transition:all .2s;position:relative;overflow:hidden;}
+  .submit-btn::after{content:'';position:absolute;inset:0;background:var(--warm);transform:translateX(-100%);transition:transform .3s ease;}
+  .submit-btn:hover::after{transform:translateX(0);}
+  .submit-btn span{position:relative;z-index:1;}
+  .submit-btn:disabled{opacity:.45;cursor:not-allowed;}
+  .counter{font-size:13px;color:#aaa;margin-top:12px;}
+  .counter b{color:var(--warm);}
+  #results{display:none;max-width:820px;margin:0 auto;padding:0 20px 80px;}
+  .result-hero{background:var(--ink);color:var(--cream);border-radius:20px;padding:48px 40px;text-align:center;margin-bottom:32px;}
+  .result-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);margin-bottom:14px;}
+  .result-hero h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);margin-bottom:10px;}
+  .result-hero p{font-size:14px;color:rgba(250,246,240,.6);max-width:440px;margin:0 auto;line-height:1.7;}
+  .result-grid{display:grid;gap:16px;}
+  .result-item{background:#fff;border-radius:14px;padding:22px 28px;display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.04);}
+  .result-item.top-1{border-left:4px solid var(--warm);}
+  .result-item.top-2{border-left:4px solid var(--sage);}
+  .result-item.top-3{border-left:4px solid var(--indigo);}
+  .result-icon{font-size:26px;text-align:center;}
+  .result-name{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:2px;}
+  .result-sub{font-size:12px;color:#999;}
+  .result-score-wrap{text-align:right;}
+  .result-score{font-size:22px;font-weight:700;color:var(--warm);}
+  .result-max{font-size:11px;color:#bbb;}
+  .result-bar-wrap{margin-top:8px;grid-column:1/-1;}
+  .result-bar-track{height:4px;background:#f0ece6;border-radius:2px;overflow:hidden;}
+  .result-bar-fill{height:100%;border-radius:2px;transition:width 1s ease;}
+  .result-actions{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+  .action-btn{padding:12px 28px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;border:2px solid var(--ink);}
+  .action-btn.primary{background:var(--ink);color:var(--cream);}
+  .action-btn.primary:hover{background:var(--warm);border-color:var(--warm);}
+  .action-btn.outline{background:none;color:var(--ink);}
+  .action-btn.outline:hover{background:var(--ink);color:var(--cream);}
+  #dashboard-tab{display:none;}
+  #dashboard{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+  .dash-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+  .dash-header h2{font-family:'Playfair Display',serif;font-size:28px;}
+  .dash-header p{font-size:13px;color:#888;margin-top:4px;}
+  .dash-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-sm{padding:10px 18px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;border:none;}
+  .btn-green{background:var(--sage);color:#fff;}
+  .btn-green:hover{background:#5a8a68;}
+  .btn-outline{background:none;border:2px solid #ddd;color:#888;}
+  .btn-outline:hover{border-color:var(--ink);color:var(--ink);}
+  .btn-red{background:none;border:2px solid #fcc;color:var(--rose);}
+  .btn-red:hover{background:#fff0f0;}
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:32px;}
+  .stat-card{background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,.04);}
+  .stat-num{font-size:32px;font-weight:700;color:var(--ink);}
+  .stat-label{font-size:12px;color:#999;margin-top:4px;}
+  .dash-section{background:#fff;border-radius:16px;padding:28px 32px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,.04);}
+  .dash-section h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:20px;}
+  .ranking-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .ranking-row:last-child{margin-bottom:0;}
+  .rank-icon{font-size:22px;width:36px;text-align:center;flex-shrink:0;}
+  .rank-info{flex:1;}
+  .rank-name{font-size:14px;font-weight:500;margin-bottom:6px;}
+  .rank-bar-track{height:6px;background:#f0ece6;border-radius:3px;overflow:hidden;}
+  .rank-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+  .rank-avg{font-size:18px;font-weight:700;color:var(--warm);}
+  .rank-sub{font-size:11px;color:#bbb;}
+  .responses-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .responses-table th{text-align:left;padding:10px 12px;font-weight:500;color:#999;border-bottom:2px solid #f0ece6;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+  .responses-table td{padding:12px 12px;border-bottom:1px solid #f8f5f0;vertical-align:middle;}
+  .responses-table tr:last-child td{border-bottom:none;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+  .loading{text-align:center;padding:60px 20px;color:#bbb;}
+  .spin{font-size:32px;animation:spin 1.2s linear infinite;display:block;margin-bottom:12px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .empty-dash{text-align:center;padding:60px 20px;color:#bbb;}
+  .empty-icon{font-size:48px;margin-bottom:16px;}
+  @media(max-width:600px){
+    .hero{padding:40px 24px 36px;}
+    .section-header{padding:20px 20px 16px;flex-direction:column;}
+    .questions{padding:8px 20px 24px;}
+    .scale-label{display:none;}
+    .result-item{grid-template-columns:40px 1fr auto;padding:18px 20px;}
+    .tab-nav{padding:0 16px;overflow-x:auto;}
+    .tab-btn{padding:14px 16px;white-space:nowrap;}
+    .dash-section{padding:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-eyebrow">Questionário de autoconhecimento</div>
+  <h1>Qual abordagem psicológica <em>combina com você?</em></h1>
+  <p>Responda cada afirmação de 1 a 5 e descubra qual escola da psicologia mais ressoa com sua forma de ver o mundo.</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-label" id="progressLabel">0 / 35 respondidas</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('quiz')">📝 Questionário</button>
+  <button class="tab-btn" onclick="switchTab('dashboard')">📊 Painel de Resultados</button>
+</div>
+<div id="quiz-tab">
+  <div class="sections" id="sections"></div>
+  <div class="submit-area">
+    <button class="submit-btn" id="submitBtn" onclick="showResults()" disabled><span>Ver meu resultado →</span></button>
+    <div class="counter" id="counter">Responda todas as <b>35 perguntas</b> para ver o resultado</div>
+  </div>
+</div>
+<div id="results"></div>
+<div id="dashboard-tab"><div id="dashboard"></div></div>
+
+<script>
+const data=[
+  {id:'tcc',num:'1',icon:'🧠',color:'#c8925a',title:'Terapia Cognitivo-Comportamental',short:'TCC',desc:'Foca na relação entre pensamentos, sentimentos e comportamentos, com estratégias práticas e objetivos claros.',questions:['Acredito que nossos pensamentos influenciam diretamente como nos sentimos e agimos.','Prefiro soluções práticas, exercícios e metas definidas para resolver um problema.','Acho importante analisar se meus pensamentos são realistas ou exagerados.','Gosto de entender o que faz o problema começar e como mantê-lo para mudar.','Prefiro focar no presente e em resolver dificuldades atuais, mais do que no passado distante.']},
+  {id:'humanista',num:'2',icon:'🌱',color:'#7a9e87',title:'Abordagem Humanista',short:'Humanista',desc:'Valoriza a essência do ser humano, o potencial de crescimento, a liberdade e a autenticidade.',questions:['Acredito que cada pessoa tem um potencial natural para crescer e se desenvolver.','O respeito, a aceitação e a compreensão sem julgamento são fundamentais para se sentir melhor.','É importante se conhecer melhor, encontrar seu próprio caminho e viver de forma autêntica.','Os problemas surgem quando a pessoa não consegue ser quem realmente é ou se sente desvalorizada.','A relação de confiança e empatia é o principal motor para a mudança pessoal.']},
+  {id:'junguiana',num:'3',icon:'🔍',color:'#9b8ab4',title:'Abordagem Analítica / Junguiana',short:'Junguiana',desc:'Explora o inconsciente, símbolos, sonhos, arquétipos e o processo de autoconhecimento profundo.',questions:['Acredito que existem partes de mim que não percebo conscientemente, mas que influenciam minhas escolhas.','Sonhos, intuições, símbolos e histórias pessoais têm significados importantes para compreender quem sou.','Os conflitos atuais podem estar ligados a padrões mais profundos que vêm se formando há muito tempo.','Busco entender o sentido da minha vida e me conectar com minha essência mais profunda.','A mudança vem de reconhecer e integrar diferentes partes de mim mesmo.']},
+  {id:'sistemica',num:'4',icon:'👨‍👩‍👧‍👦',color:'#5a9ea0',title:'Abordagem Sistêmica',short:'Sistêmica',desc:'Vê o indivíduo como parte de sistemas (família, relações, sociedade), onde tudo está conectado.',questions:['Nossos problemas não são isolados: eles fazem parte da nossa família, relações e ambiente.','Para entender uma dificuldade, é importante observar como ela afeta e é afetada pelas pessoas ao redor.','A comunicação e as regras das relações influenciam muito o bem-estar de todos.','Mudar a forma como interagimos com os outros pode resolver muitos conflitos pessoais.','Vejo o indivíduo como parte de um todo, não como alguém isolado do seu contexto.']},
+  {id:'psicanalise',num:'5',icon:'🕰️',color:'#c27a7a',title:'Psicanálise',short:'Psicanálise',desc:'Investiga o inconsciente, experiências da infância, desejos reprimidos e conflitos internos.',questions:['Experiências vividas na infância deixam marcas que continuam influenciando a vida adulta.','Muitos dos nossos comportamentos e sentimentos são movidos por coisas que não percebemos conscientemente.','É importante investigar o passado para entender o que está acontecendo no presente.','A mudança acontece quando tomamos consciência do que antes estava escondido dentro de nós.','Conflitos internos não resolvidos podem se manifestar como sintomas ou dificuldades.']},
+  {id:'historico',num:'6',icon:'📚',color:'#c9a84c',title:'Abordagem Histórico-Cultural',short:'Histórico-Cultural',desc:'Entende o ser humano como produto da história, da cultura e das relações sociais.',questions:['Acredito que quem somos e como pensamos são construídos pela nossa história, cultura e convívio com outras pessoas.','O ambiente em que vivemos e as relações que estabelecemos são fundamentais para o nosso desenvolvimento.','Aprender e se desenvolver depende muito da troca de experiências e do contato com outras pessoas.','Dificuldades pessoais devem ser compreendidas também levando em conta o contexto social e histórico da pessoa.','A transformação acontece quando a pessoa se apropria de novos conhecimentos e formas de ver o mundo.']},
+  {id:'avaliacao',num:'7',icon:'📊',color:'#6a7fa8',title:'Avaliação Psicológica',short:'Avaliação',desc:'É o processo de investigação, diagnóstico e compreensão por meio de instrumentos e análise detalhada.',questions:['Acredito que uma análise detalhada, com dados e observações, ajuda a entender melhor o que está acontecendo.','Instrumentos, testes e conversas estruturadas são ferramentas úteis para conhecer o perfil e as dificuldades.','Antes de buscar uma solução, é fundamental compreender claramente a natureza da dificuldade.','A avaliação objetiva ajuda a direcionar melhor qual caminho seguir para o desenvolvimento.','Entender o funcionamento geral da pessoa é essencial para qualquer intervenção eficaz.']},
+];
+
+const answers={};
+const TOTAL=35;
+const KEY='quiz-psicologia-v1';
+
+async function loadAll(){
+  try{ const r=await window.storage.get(KEY,true); return r?JSON.parse(r.value):[]; }catch(e){return[];}
+}
+async function saveOne(entry){
+  try{ const list=await loadAll(); list.push(entry); await window.storage.set(KEY,JSON.stringify(list),true); }catch(e){}
+}
+async function clearAll(){
+  try{ await window.storage.delete(KEY,true); }catch(e){}
+}
+
+function buildForm(){
+  const container=document.getElementById('sections');
+  data.forEach((sec,si)=>{
+    const card=document.createElement('div');
+    card.className='section-card';
+    card.style.animationDelay=`${si*80}ms`;
+    card.innerHTML=`<div class="section-header"><div class="section-icon" style="background:${sec.color}22">${sec.icon}</div><div class="section-meta"><div class="section-num">Abordagem ${sec.num}</div><div class="section-title">${sec.title}</div><div class="section-desc">${sec.desc}</div></div></div><div class="questions" id="q-${sec.id}"></div>`;
+    container.appendChild(card);
+    const qw=card.querySelector(`#q-${sec.id}`);
+    sec.questions.forEach((q,qi)=>{
+      const key=`${sec.id}-${qi}`;
+      const row=document.createElement('div');
+      row.className='question-row';
+      row.innerHTML=`<div class="question-text"><span>${qi+1}.</span>${q}</div><div class="scale-wrap"><div class="scale-label">Discordo totalmente</div><div class="scale-btns" id="btns-${key}">${[1,2,3,4,5].map(v=>`<button class="scale-btn" onclick="pick('${key}',${v},this)">${v}</button>`).join('')}</div><div class="scale-label right">Concordo totalmente</div></div>`;
+      qw.appendChild(row);
+    });
+  });
+}
+
+function pick(key,val,el){
+  answers[key]=val;
+  el.closest('.scale-btns').querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done=Object.keys(answers).length;
+  document.getElementById('progressLabel').textContent=`${done} / ${TOTAL} respondidas`;
+  document.getElementById('progressFill').style.width=`${(done/TOTAL)*100}%`;
+  const btn=document.getElementById('submitBtn');
+  const counter=document.getElementById('counter');
+  btn.disabled=done<TOTAL;
+  if(done===TOTAL){counter.innerHTML='✓ Todas respondidas! Clique para ver seu resultado.';counter.style.color='#7a9e87';}
+  else{counter.innerHTML=`Faltam <b>${TOTAL-done} perguntas</b> para ver o resultado`;counter.style.color='';}
+}
+
+async function showResults(){
+  const scores=data.map(sec=>{
+    let total=0;
+    sec.questions.forEach((_,qi)=>{total+=answers[`${sec.id}-${qi}`]||0;});
+    return{...sec,score:total,pct:Math.round((total/25)*100)};
+  });
+  scores.sort((a,b)=>b.score-a.score);
+  await saveOne({date:new Date().toLocaleString('pt-BR'),top:scores[0].short,scores:Object.fromEntries(scores.map(s=>[s.id,s.score]))});
+  document.getElementById('quiz-tab').style.display='none';
+  const res=document.getElementById('results');
+  res.style.display='block';
+  const tc=['top-1','top-2','top-3'];
+  const md=['🥇','🥈','🥉'];
+  res.innerHTML=`<div class="result-hero"><div class="result-eyebrow">Seu resultado</div><h2>Sua abordagem principal é<br><em style="color:var(--warm)">${scores[0].title}</em></h2><p>${scores[0].desc}</p></div><div class="result-grid">${scores.map((s,i)=>`<div class="result-item ${i<3?tc[i]:''}"><div class="result-icon">${s.icon}</div><div><div class="result-name">${i<3?md[i]+' ':''}${s.title}</div><div class="result-sub">${s.short} · ${s.pct}% de identificação</div><div class="result-bar-wrap"><div class="result-bar-track"><div class="result-bar-fill" style="background:${s.color};width:0%" data-pct="${s.pct}"></div></div></div></div><div class="result-score-wrap"><div class="result-score">${s.score}</div><div class="result-max">/ 25</div></div></div>`).join('')}</div><div class="result-actions"><button class="action-btn outline" onclick="restart()">↩ Responder novamente</button><button class="action-btn primary" onclick="switchTab('dashboard')">📊 Ver painel</button></div>`;
+  setTimeout(()=>{res.querySelectorAll('.result-bar-fill').forEach(el=>{el.style.width=el.dataset.pct+'%';});},100);
+  res.scrollIntoView({behavior:'smooth'});
+}
+
+async function buildDashboard(){
+  const dash=document.getElementById('dashboard');
+  dash.innerHTML=`<div class="loading"><span class="spin">⏳</span>Carregando respostas...</div>`;
+  const all=await loadAll();
+  if(all.length===0){
+    dash.innerHTML=`<div class="dash-header"><div><h2>Painel de Resultados</h2><p>Respostas centralizadas de todos os participantes</p></div></div><div class="empty-dash"><div class="empty-icon">📭</div><p>Nenhuma resposta ainda.<br>Seja o primeiro a responder!</p></div>`;
+    return;
+  }
+  const totals={};
+  data.forEach(s=>{totals[s.id]={sum:0,count:0,title:s.title,short:s.short,icon:s.icon,color:s.color};});
+  const topCount={};
+  data.forEach(s=>{topCount[s.id]=0;});
+  all.forEach(r=>{
+    data.forEach(s=>{if(r.scores&&r.scores[s.id]!==undefined){totals[s.id].sum+=r.scores[s.id];totals[s.id].count++;}});
+    const m=data.find(s=>s.short===r.top);
+    if(m)topCount[m.id]++;
+  });
+  const ranking=data.map(s=>({...totals[s.id],id:s.id,avg:totals[s.id].count>0?(totals[s.id].sum/totals[s.id].count).toFixed(1):0,topCount:topCount[s.id],topPct:Math.round((topCount[s.id]/all.length)*100)})).sort((a,b)=>b.avg-a.avg);
+  const maxAvg=Math.max(...ranking.map(r=>parseFloat(r.avg)));
+  window._allR=all;
+  dash.innerHTML=`
+    <div class="dash-header">
+      <div><h2>Painel de Resultados</h2><p>${all.length} resposta${all.length!==1?'s':''} coletada${all.length!==1?'s':''}</p></div>
+      <div class="dash-actions">
+        <button class="btn-sm btn-outline" onclick="buildDashboard()">🔄 Atualizar</button>
+        <button class="btn-sm btn-green" onclick="exportCSV()">⬇ Exportar CSV</button>
+        <button class="btn-sm btn-red" onclick="confirmClear()">🗑 Limpar</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">${all.length}</div><div class="stat-label">Respostas coletadas</div></div>
+      <div class="stat-card"><div class="stat-num">${ranking[0].icon} ${ranking[0].short}</div><div class="stat-label">Abordagem mais alta</div></div>
+      <div class="stat-card"><div class="stat-num">${ranking[0].topPct}%</div><div class="stat-label">Top 1 em ${ranking[0].short}</div></div>
+    </div>
+    <div class="dash-section">
+      <h3>Ranking por média de pontuação</h3>
+      ${ranking.map((r,i)=>`<div class="ranking-row"><div class="rank-icon">${r.icon}</div><div class="rank-info"><div class="rank-name">${i+1}. ${r.title}</div><div class="rank-bar-track"><div class="rank-bar-fill" style="background:${r.color};width:0%" data-w="${maxAvg>0?Math.round((r.avg/maxAvg)*100):0}%"></div></div></div><div style="text-align:right;min-width:90px"><div class="rank-avg">${r.avg}</div><div class="rank-sub">média / 25 · ${r.topPct}% top 1</div></div></div>`).join('')}
+    </div>
+    <div class="dash-section">
+      <h3>Todas as respostas</h3>
+      <div style="overflow-x:auto">
+        <table class="responses-table">
+          <thead><tr><th>#</th><th>Data/hora</th><th>Principal</th>${data.map(s=>`<th>${s.short}</th>`).join('')}</tr></thead>
+          <tbody>${all.map((r,i)=>{const m=data.find(s=>s.short===r.top);return`<tr><td style="color:#bbb">${i+1}</td><td style="color:#888;font-size:12px">${r.date}</td><td><span class="badge" style="background:${m?m.color+'22':'#f0ece6'};color:${m?m.color:'#999'}">${m?m.icon:''} ${r.top||'—'}</span></td>${data.map(s=>`<td style="text-align:center;font-weight:500">${r.scores&&r.scores[s.id]!==undefined?r.scores[s.id]:'—'}</td>`).join('')}</tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>`;
+  setTimeout(()=>{dash.querySelectorAll('.rank-bar-fill').forEach(el=>{el.style.width=el.dataset.w;});},100);
+}
+
+function exportCSV(){
+  const all=window._allR||[];
+  const h=['#','Data/Hora','Abordagem Principal',...data.map(s=>s.short)];
+  const rows=all.map((r,i)=>[i+1,r.date,r.top,...data.map(s=>r.scores&&r.scores[s.id]!==undefined?r.scores[s.id]:'')]);
+  const csv=[h,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`resultados_quiz_${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(url);
+}
+
+async function confirmClear(){
+  if(confirm('Apagar TODAS as respostas? Esta ação não pode ser desfeita.')){await clearAll();buildDashboard();}
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(tab==='quiz'&&i===0)||(tab==='dashboard'&&i===1)));
+  const isQ=tab==='quiz';
+  document.getElementById('quiz-tab').style.display=isQ?'':'none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('dashboard-tab').style.display=isQ?'none':'';
+  if(!isQ)buildDashboard();
+}
+
+function restart(){
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz-tab').style.display='';
+  document.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('selected'));
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+}
+
+buildForm();
+updateProgress();
+</script>
+</body>
+</html>
